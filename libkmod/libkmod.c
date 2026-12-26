@@ -11,6 +11,7 @@
 #include <limits.h>
 #include <stdarg.h>
 #include <stddef.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -260,7 +261,7 @@ KMOD_EXPORT struct kmod_ctx *kmod_new(const char *dirname, const char *const *co
 		goto fail;
 	}
 
-	INFO(ctx, "ctx %p created\n", ctx);
+	INFO(ctx, "ctx %p created\n", (void *)ctx);
 	DBG(ctx, "log_priority=%d\n", ctx->log_priority);
 
 	return ctx;
@@ -288,7 +289,7 @@ KMOD_EXPORT struct kmod_ctx *kmod_unref(struct kmod_ctx *ctx)
 	if (--ctx->refcount > 0)
 		return ctx;
 
-	INFO(ctx, "context %p released\n", ctx);
+	INFO(ctx, "context %p released\n", (void *)ctx);
 
 	kmod_unload_resources(ctx);
 	hash_free(ctx->modules_by_name);
@@ -310,7 +311,7 @@ KMOD_EXPORT void kmod_set_log_fn(struct kmod_ctx *ctx,
 		return;
 	ctx->log_fn = log_fn;
 	ctx->log_data = (void *)data;
-	INFO(ctx, "custom logging function %p registered\n", log_fn);
+	INFO(ctx, "custom logging function %p registered\n", (void *)(uintptr_t)log_fn);
 }
 
 KMOD_EXPORT int kmod_get_log_priority(const struct kmod_ctx *ctx)
@@ -333,21 +334,21 @@ struct kmod_module *kmod_pool_get_module(struct kmod_ctx *ctx, const char *key)
 
 	mod = hash_find(ctx->modules_by_name, key);
 
-	DBG(ctx, "get module name='%s' found=%p\n", key, mod);
+	DBG(ctx, "get module name='%s' found=%p\n", key, (void *)mod);
 
 	return mod;
 }
 
 int kmod_pool_add_module(struct kmod_ctx *ctx, struct kmod_module *mod, const char *key)
 {
-	DBG(ctx, "add %p key='%s'\n", mod, key);
+	DBG(ctx, "add %p key='%s'\n", (void *)mod, key);
 
 	return hash_add(ctx->modules_by_name, key, mod);
 }
 
 void kmod_pool_del_module(struct kmod_ctx *ctx, struct kmod_module *mod, const char *key)
 {
-	DBG(ctx, "del %p key='%s'\n", mod, key);
+	DBG(ctx, "del %p key='%s'\n", (void *)mod, key);
 
 	hash_del(ctx->modules_by_name, key);
 }

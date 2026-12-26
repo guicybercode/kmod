@@ -987,7 +987,7 @@ struct depmod {
 
 static void mod_free(struct mod *mod)
 {
-	DBG("free %p kmod=%p, path=%s\n", mod, mod->kmod, mod->path);
+	DBG("free %p kmod=%p, path=%s\n", (void *)mod, (void *)mod->kmod, mod->path);
 	array_free_array(&mod->deps);
 	array_free_array(&mod->weakdep_values);
 	array_free_array(&mod->softdep_values);
@@ -1028,7 +1028,7 @@ static void symbol_free(void *data)
 {
 	struct symbol *sym = data;
 
-	DBG("free %p sym=%s, owner=%p %s\n", sym, sym->name, sym->owner,
+	DBG("free %p sym=%s, owner=%p %s\n", (void *)sym, sym->name, (void *)sym->owner,
 	    sym->owner != NULL ? sym->owner->path : "");
 	free(sym);
 }
@@ -1142,7 +1142,7 @@ static int depmod_module_add(struct depmod *depmod, struct kmod_module *kmod)
 		}
 	}
 
-	DBG("add %p kmod=%p, path=%s\n", mod, kmod, mod->path);
+	DBG("add %p kmod=%p, path=%s\n", (void *)mod, (void *)kmod, mod->path);
 
 	return 0;
 
@@ -1155,7 +1155,7 @@ fail:
 
 static int depmod_module_del(struct depmod *depmod, struct mod *mod)
 {
-	DBG("del %p kmod=%p, path=%s\n", mod, mod->kmod, mod->path);
+	DBG("del %p kmod=%p, path=%s\n", (void *)mod, (void *)mod->kmod, mod->path);
 
 	if (mod->uncrelpath != NULL)
 		hash_del(depmod->modules_by_uncrelpath, mod->uncrelpath);
@@ -1572,7 +1572,7 @@ static int depmod_symbol_add(struct depmod *depmod, const char *name, bool prefi
 		return err;
 	}
 
-	DBG("add %p sym=%s, owner=%p %s\n", sym, sym->name, owner,
+	DBG("add %p sym=%s, owner=%p %s\n", (void *)sym, sym->name, (void *)owner,
 	    owner != NULL ? owner->path : "");
 
 	return 0;

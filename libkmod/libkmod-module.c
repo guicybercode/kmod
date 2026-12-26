@@ -162,7 +162,8 @@ void kmod_module_parse_depline(struct kmod_module *mod, char *line)
 
 		err = kmod_module_new_from_path(ctx, path, &depmod);
 		if (err < 0) {
-			ERR(ctx, "ctx=%p path=%s error=%s\n", ctx, path, strerror(-err));
+			ERR(ctx, "ctx=%p path=%s error=%s\n", (void *)ctx, path,
+			    strerror(-err));
 			goto fail;
 		}
 
@@ -381,7 +382,7 @@ KMOD_EXPORT struct kmod_module *kmod_module_unref(struct kmod_module *mod)
 	if (--mod->refcount > 0)
 		return mod;
 
-	DBG(mod->ctx, "kmod_module %p released\n", mod);
+	DBG(mod->ctx, "kmod_module %p released\n", (void *)mod);
 
 	kmod_pool_del_module(mod->ctx, mod, mod->hashkey);
 	kmod_module_unref_list(mod->dep);
