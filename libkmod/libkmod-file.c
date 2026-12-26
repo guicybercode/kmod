@@ -21,9 +21,9 @@
 #include "libkmod-internal.h"
 #include "libkmod-internal-file.h"
 
-static const char magic_zstd[] = { 0x28, 0xB5, 0x2F, 0xFD };
-static const char magic_xz[] = { 0xfd, '7', 'z', 'X', 'Z', 0 };
-static const char magic_zlib[] = { 0x1f, 0x8b };
+static const unsigned char magic_zstd[] = { 0x28, 0xB5, 0x2F, 0xFD };
+static const unsigned char magic_xz[] = { 0xfd, '7', 'z', 'X', 'Z', 0 };
+static const unsigned char magic_zlib[] = { 0x1f, 0x8b };
 
 static int load_reg(struct kmod_file *file)
 {
@@ -48,7 +48,7 @@ static int load_reg(struct kmod_file *file)
 static const struct comp_type {
 	size_t magic_size;
 	enum kmod_file_compression_type compression;
-	const char *magic_bytes;
+	const unsigned char *magic_bytes;
 	int (*load)(struct kmod_file *file);
 } comp_types[] = {
 	// clang-format off
